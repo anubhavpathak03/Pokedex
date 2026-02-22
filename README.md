@@ -1,6 +1,6 @@
 ## Video Image
 
-<video src="assets/video.mp4" controls width="600" height="400"></video>
+[![Watch the video](./assets/images/videoImage.png)](./assets/video.mp4)
 
 
 # Welcome to your Expo app 👋
