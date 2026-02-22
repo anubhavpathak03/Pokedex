@@ -1,5 +1,6 @@
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
-import { Text, View, ScrollView, Image, StyleSheet } from "react-native";
+import { Text, View, ScrollView, Image, StyleSheet, Pressable } from "react-native";
 
 interface Pokemon {
   name: string,
@@ -43,12 +44,12 @@ const colorByType = {
 export default function Index() {
   const [pokemonData, setPokemonData] = useState<Pokemon[]>([]);
 
-  console.log(JSON.stringify(pokemonData[0], null, 2));
+  // console.log(JSON.stringify(pokemonData[0], null, 2));
 
 
   async function fetchPokemonData() {
     try {
-      const response = await fetch("https://pokeapi.co/api/v2/pokemon/?limit=20");
+      const response = await fetch("https://pokeapi.co/api/v2/pokemon/?limit=30");
       const data = await response.json();
 
       const detailedOfPokemon = await Promise.all(
@@ -70,6 +71,7 @@ export default function Index() {
     }
   }
 
+  // a hook which runs when component is mount
   useEffect(() => {
     // fetch pokemon\
     fetchPokemonData();
@@ -84,32 +86,41 @@ export default function Index() {
         padding: 16,
         justifyContent: "center",
         alignItems: "center",
+        backgroundColor: "#e0deb1"
       }}
     >
       {pokemonData.map((pokemon) => (
-        <View key={pokemon.name} 
-          style={[
-            styles.container, 
-            {
-              // @ts-ignore
-              backgroundColor: colorByType[pokemon.types[0].type.name] + 50
-            }
-          ]}
+        <Link 
+          key={pokemon.name} 
+          href={{
+            pathname: "/details", 
+            params: {name: pokemon.name}
+          }}
         >
-          <Text style={styles.pokemonName}>{pokemon.name}</Text>
-          <Text style={styles.pokemonType}>{pokemon.types[0].type.name}</Text>
-          <View style={styles.images}>
-            <Image 
-              source={{uri: pokemon.image}}
-              style={{width: 150, height: 150}}
-            />
-            <View style={styles.line}></View>
-            <Image 
-              source={{uri: pokemon.imageBackup}}
-              style={{width: 150, height: 150}}
-            />
+          <View  
+            style={[
+              styles.container, 
+              {
+                // @ts-ignore
+                backgroundColor: colorByType[pokemon.types[0].type.name] + 80
+              }
+            ]}
+          >
+            <Text style={styles.pokemonName}>{pokemon.name}</Text>
+            <Text style={styles.pokemonType}>{pokemon.types[0].type.name}</Text>
+            <View style={styles.images}>
+              <Image 
+                source={{uri: pokemon.image}}
+                style={{width: 150, height: 150}}
+              />
+              <View style={styles.line}></View>
+              <Image 
+                source={{uri: pokemon.imageBackup}}
+                style={{width: 150, height: 150}}
+              />
+            </View>
           </View>
-        </View>
+        </Link>
       ))}
     </ScrollView>
   );
@@ -129,8 +140,8 @@ const styles = StyleSheet.create({
   line: {
     position: "absolute",
     top: "10%",              
-    left: "60%",             
-    transform: "translateX(-50%)",
+    left: "70%",             
+    transform: "translateX(-60%)",
     width: 2,
     height: "80%",           
     borderLeftWidth: 2,
